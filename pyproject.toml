@@ -1,0 +1,14 @@
+# uv workspace root (virtual: holds no code of its own).
+[tool.uv.workspace]
+members = ["backend", "ingestion"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests", "ingestion/tests"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
